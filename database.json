@@ -1,0 +1,51 @@
+{
+  "users": {
+    "::1": {
+      "id": "::1",
+      "daily_limit": 5,
+      "used_today": 5,
+      "reset_time": 1768988562216,
+      "total_submissions": 5,
+      "created_at": 1768988562216
+    }
+  },
+  "submissions": [
+    {
+      "id": 1,
+      "user_id": "::1",
+      "batch_id": "batch_1768988621035_oi0t9o",
+      "urls": [
+        "https://cucubecerra.com/fintechzoom-com-crypto-market/"
+      ],
+      "url_count": 1,
+      "estimated_days": 3,
+      "status": "submitted",
+      "url_types": [
+        "General Website"
+      ],
+      "difficulty": "Easy",
+      "credits_used": 20,
+      "created_at": "2026-01-21T09:43:41.035Z"
+    },
+    {
+      "id": 2,
+      "user_id": "::1",
+      "batch_id": "batch_1768988994224_tw03p7",
+      "urls": [
+        "https://cucubecerra.com/sodiceram/",
+        "https://cucubecerra.com/1212-angel-number-necklace/",
+        "https://raneemkhawand.com/crackstream-2-0/",
+        "https://raneemkhawand.com/doge-hhs-migrant-housing-contract/"
+      ],
+      "url_count": 4,
+      "estimated_days": 3,
+      "status": "submitted",
+      "url_types": [
+        "General Website"
+      ],
+      "difficulty": "Easy",
+      "credits_used": 80,
+      "created_at": "2026-01-21T09:49:54.224Z"
+    }
+  ]
+}

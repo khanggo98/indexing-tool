@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IndexPro - Free URL Indexing Tool</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="main-container">
+        
+        <!-- ===== HEADER / DASHBOARD ===== -->
+        <header class="dashboard">
+            <div class="logo">
+                <i class="fas fa-rocket"></i>
+                <h1>IndexPro</h1>
+                <span class="tag">FREE</span>
+            </div>
+            
+            <div class="user-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="remainingUrls">5</div>
+                        <div class="stat-label">Remaining Today</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="resetTimer">24:00:00</div>
+                        <div class="stat-label">Reset In</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="totalSubmissions">0</div>
+                        <div class="stat-label">Total Submitted</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <main class="content">
+            
+            <!-- LEFT COLUMN: Submission Form -->
+            <div class="left-column">
+                <div class="card form-card">
+                    <h2><i class="fas fa-paper-plane"></i> Submit URLs for Indexing</h2>
+                    
+                    <div class="form-group">
+                        <label for="urls">
+                            <i class="fas fa-globe"></i> Enter URLs (One per line)
+                            <span class="limit-info">Max 5 URLs per day</span>
+                        </label>
+                        <textarea 
+                            id="urls" 
+                            placeholder="Example:&#10;https://yourblog.com/article-1&#10;https://medium.com/@you/post-title&#10;https://linkedin.com/pulse/your-post"
+                            rows="8"
+                        ></textarea>
+                        <div class="textarea-info">
+                            <span id="urlCount">0 URLs</span>
+                            <span id="creditsNeeded">0 credits</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="batchName">
+                            <i class="fas fa-tag"></i> Batch Name (Optional)
+                        </label>
+                        <input 
+                            type="text" 
+                            id="batchName" 
+                            placeholder="My Blog Posts - January"
+                            value="My URLs"
+                        >
+                    </div>
+                    
+                    <button id="submitBtn" class="submit-button">
+                        <i class="fas fa-paper-plane"></i> Submit URLs for Indexing
+                    </button>
+                    
+                    <div class="info-box">
+                        <i class="fas fa-info-circle"></i>
+                        <p><strong>Free Plan:</strong> 5 URLs per 24 hours • 20 credits per URL</p>
+                    </div>
+                </div>
+                
+                <!-- Recent History -->
+                <div class="card history-card">
+                    <h2><i class="fas fa-history"></i> Recent Submissions</h2>
+                    <div id="recentHistory" class="recent-history">
+                        <div class="empty-state">
+                            <i class="fas fa-inbox"></i>
+                            <p>No submissions yet</p>
+                        </div>
+                    </div>
+                    <button id="viewAllHistory" class="secondary-button">
+                        <i class="fas fa-list"></i> View Complete History
+                    </button>
+                </div>
+            </div>
+            
+            <!-- RIGHT COLUMN: Live Analysis -->
+            <div class="right-column">
+                <div class="card analysis-card">
+                    <h2><i class="fas fa-chart-line"></i> Live Analysis</h2>
+                    
+                    <!-- URL Analysis -->
+                    <div class="analysis-section">
+                        <h3><i class="fas fa-search"></i> URL Analysis</h3>
+                        <div id="urlAnalysis" class="analysis-results">
+                            <div class="analysis-placeholder">
+                                <p>Enter URLs to see analysis</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Indexing Details -->
+                    <div class="analysis-section">
+                        <h3><i class="fas fa-cogs"></i> Indexing Details</h3>
+                        <div class="details-grid">
+                            <div class="detail-item">
+                                <div class="detail-label">Estimated Time:</div>
+                                <div class="detail-value" id="estimatedTime">3-4 days</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Difficulty:</div>
+                                <div class="detail-value" id="difficultyLevel">Easy</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Credits Needed:</div>
+                                <div class="detail-value" id="totalCredits">0</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">URL Types:</div>
+                                <div class="detail-value" id="detectedTypes">None detected</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Success Rate -->
+                    <div class="analysis-section">
+                        <h3><i class="fas fa-trophy"></i> Indexing Success Rate</h3>
+                        <div class="success-rate">
+                            <div class="rate-bar">
+                                <div class="rate-fill easy" style="width: 85%"></div>
+                            </div>
+                            <div class="rate-labels">
+                                <span>Easy: 85%</span>
+                                <span>Medium: 65%</span>
+                                <span>Hard: 40%</span>
+                            </div>
+                            <div class="rate-info">
+                                <i class="fas fa-lightbulb"></i>
+                                <p>Easy URLs index in 2-3 days. Hard URLs (comments, profiles) may take 5-7 days.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Stats -->
+                <div class="card stats-card">
+                    <h2><i class="fas fa-chart-pie"></i> Quick Stats</h2>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-number" id="easyUrls">0</div>
+                            <div class="stat-text">Easy URLs</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="mediumUrls">0</div>
+                            <div class="stat-text">Medium URLs</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="hardUrls">0</div>
+                            <div class="stat-text">Hard URLs</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="totalIndexed">0</div>
+                            <div class="stat-text">Total Indexed</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ===== FOOTER ===== -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-bolt"></i> How It Works</h3>
+                    <p>1. Submit URLs (max 5/day)</p>
+                    <p>2. We analyze & categorize them</p>
+                    <p>3. URLs are queued for indexing</p>
+                    <p>4. Check back in 3-4 days</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3><i class="fas fa-question-circle"></i> URL Types</h3>
+                    <p><span class="tag easy">Easy</span> Blog posts, articles</p>
+                    <p><span class="tag medium">Medium</span> Forums, Web 2.0</p>
+                    <p><span class="tag hard">Hard</span> Comments, profiles</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3><i class="fas fa-shield-alt"></i> Free Forever</h3>
+                    <p>• 5 URLs per day</p>
+                    <p>• No credit card required</p>
+                    <p>• No hidden limits</p>
+                    <p>• Privacy focused</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>Made with <i class="fas fa-heart"></i> • IndexPro Tool v1.0</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ===== RESULT MODAL ===== -->
+    <div id="resultModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle"></h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+            <div class="modal-footer">
+                <button id="closeModalBtn" class="secondary-button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
