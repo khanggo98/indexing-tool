@@ -5,7 +5,7 @@ const path = require('path');
 const fs = require('fs');
 
 const app = express();
-const PORT = 3000;
+const PORT = 3002;
 
 // Middleware
 app.use(cors());
@@ -84,13 +84,16 @@ class UserManager {
         
         if (!usersDB[cleanIP]) {
             usersDB[cleanIP] = {
-                id: cleanIP,
-                daily_limit: 5,
-                used_today: 0,
-                reset_time: now,
-                total_submissions: 0,
-                created_at: now
-            };
+    id: cleanIP,
+    daily_limit: 5,
+    used_today: 0,
+    reset_time: now,
+    total_submissions: 0,
+    status: 'active',                    // ← ADD THIS LINE
+    suspended_reason: '',                // ← ADD THIS LINE  
+    suspended_until: null,               // ← ADD THIS LINE
+    created_at: now
+};
             saveDatabase();
         }
         
@@ -191,6 +194,55 @@ app.post('/api/detect-urls', (req, res) => {
     res.json({ success: true, data: results });
 });
 
+
+
+// ========== API KEY TEST ==========
+app.get('/api/test-apikey', async (req, res) => {
+    console.log('🔐 Testing API Key...');
+    
+    const API_KEY = process.env.INDEXPRO_API_KEY;
+    const INDEXPRO_ENDPOINT = "https://www.indexpro.app/indexing-batch/with/api/key";
+
+
+    
+    try {
+        const axios = require('axios');
+        
+        // Simple test request
+        const testBody = {
+            name: 'API Test',
+            urls: ['https://example.com'],
+            dripfeed: 1
+        };
+        
+        console.log('Testing with key:', API_KEY ? 'Key exists' : 'No key');
+        
+                const response = await axios.post(INDEXPRO_ENDPOINT, testBody, {
+            headers: {
+                'Content-Type': 'application/json',
+                'X-API-Key': API_KEY
+            }
+        });
+        
+        const data = response.data;
+        
+        res.json({
+            success: true,
+            message: 'API Key Test Result',
+            apiResponse: data,
+            status: response.status
+        });
+        
+    } catch (error) {
+        console.error('❌ API Test Error:', error.message);
+        res.json({
+            success: false,
+            message: 'API Test Failed',
+            error: error.message
+        });
+    }
+});
+
 // Line 180 ke aas paas
 const API_KEY = process.env.INDEXPRO_API_KEY;
 const hasRealAPI = API_KEY && API_KEY !== 'simulation_mode' && API_KEY !== 'your_actual_indexpro_api_key_here';
@@ -215,17 +267,17 @@ if (hasRealAPI) {
         
         console.log('🔐 Making REAL API call to IndexPro...');
         
-        const fetch = require('node-fetch');
-        const response = await fetch(INDEXPRO_ENDPOINT, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-API-Key': API_KEY
-            },
-            body: JSON.stringify(requestBody)
-        });
+       // const fetch = require('node-fetch');
+        //const response = await fetch(INDEXPRO_ENDPOINT, {
+          //  method: 'POST',
+            //headers: {
+              //  'Content-Type': 'application/json',
+               // 'X-API-Key': API_KEY
+           // },
+         //   body: JSON.stringify(requestBody)
+       // });
         
-        const apiData = await response.json();
+       // const apiData = await response.json();
         
         if (apiData.success) {
             console.log('✅ Real API Success:', apiData.data.batchId);

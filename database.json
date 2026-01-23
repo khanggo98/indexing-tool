@@ -3,8 +3,8 @@
     "::1": {
       "id": "::1",
       "daily_limit": 5,
-      "used_today": 5,
-      "reset_time": 1768988562216,
+      "used_today": 0,
+      "reset_time": 1769179661895,
       "total_submissions": 5,
       "created_at": 1768988562216
     }

@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - IndexPro Tool</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ========== BASE STYLES ========== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0; 
+            min-height: 100vh;
+        }
+        
+        .container { 
+            max-width: 1600px; 
+            margin: 0 auto; 
+            padding: 20px;
+        }
+        
+        /* ========== HEADER ========== */
+        .header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 20px 0; 
+            border-bottom: 2px solid #334155;
+            margin-bottom: 30px;
+        }
+        
+        .logo { 
+            display: flex; 
+            align-items: center; 
+            gap: 15px;
+        }
+        
+        .logo-icon { 
+            background: #3b82f6; 
+            width: 50px; 
+            height: 50px; 
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        
+        .logo-text h1 { 
+            font-size: 28px; 
+            background: linear-gradient(90deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .logo-text p { 
+            color: #94a3b8; 
+            font-size: 14px;
+        }
+        
+        /* ========== TABS NAVIGATION ========== */
+        .admin-tabs {
+            display: flex;
+            gap: 5px;
+            background: #1e293b;
+            padding: 10px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-button {
+            padding: 12px 24px;
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .tab-button:hover {
+            background: #334155;
+            color: #e2e8f0;
+        }
+        
+        .tab-button.active {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        /* ========== TAB CONTENT ========== */
+        .tab-content {
+            background: #1e293b;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .tab-pane {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .tab-pane.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* ========== DASHBOARD STATS ========== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #475569, #334155);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid #3b82f6;
+        }
+        
+        .stat-card h3 {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .stat-trend {
+            font-size: 14px;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .trend-up { color: #10b981; }
+        .trend-down { color: #ef4444; }
+        
+        /* ========== TABLES ========== */
+        .table-container {
+            background: #0f172a;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 20px;
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1200px;
+        }
+        
+        th {
+            background: #334155;
+            color: #e2e8f0;
+            padding: 15px 12px;
+            text-align: left;
+            font-weight: 500;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            border-right: 1px solid #475569;
+        }
+        
+        th:last-child {
+            border-right: none;
+        }
+        
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #334155;
+            color: #cbd5e1;
+            border-right: 1px solid #334155;
+            vertical-align: middle;
+        }
+        
+        td:last-child {
+            border-right: none;
+        }
+        
+        tr:hover {
+            background: rgba(59, 130, 246, 0.1);
+        }
+        
+        /* FIX: Ensure table data aligns with headers */
+        th, td {
+            text-align: left;
+            font-size: 14px;
+        }
+        
+        /* Specific column widths for better alignment */
+        th:nth-child(1), td:nth-child(1) { width: 150px; } /* IP */
+        th:nth-child(2), td:nth-child(2) { width: 220px; } /* Email */
+        th:nth-child(3), td:nth-child(3) { width: 100px; text-align: center; } /* Credits */
+        th:nth-child(4), td:nth-child(4) { width: 120px; text-align: center; } /* Daily Used */
+        th:nth-child(5), td:nth-child(5) { width: 120px; } /* Status */
+        th:nth-child(6), td:nth-child(6) { width: 140px; text-align: center; } /* Total Submissions */
+        th:nth-child(7), td:nth-child(7) { width: 200px; } /* Actions */
+        
+        /* ========== FORMS & CONTROLS ========== */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            color: #e2e8f0;
+            font-size: 15px;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+        
+        /* ========== BUTTONS ========== */
+        .btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            min-width: 32px;
+            height: 32px;
+            justify-content: center;
+        }
+        
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #2563eb;
+            transform: translateY(-1px);
+        }
+        
+        .btn-success {
+            background: #10b981;
+            color: white;
+        }
+        
+        .btn-warning {
+            background: #f59e0b;
+            color: white;
+        }
+        
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #64748b;
+            color: white;
+        }
+        
+        .btn-sm {
+            padding: 6px 10px;
+            font-size: 11px;
+            min-width: 28px;
+            height: 28px;
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        /* ========== ACTION BUTTONS ========== */
+        .action-buttons {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-block;
+            text-align: center;
+            min-width: 70px;
+        }
+        
+        .status-active { 
+            background: rgba(16, 185, 129, 0.15); 
+            color: #10b981; 
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+        .status-suspended { 
+            background: rgba(245, 158, 11, 0.15); 
+            color: #f59e0b; 
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+        .status-banned { 
+            background: rgba(239, 68, 68, 0.15); 
+            color: #ef4444; 
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+        .status-inactive { 
+            background: rgba(148, 163, 184, 0.15); 
+            color: #94a3b8; 
+            border: 1px solid rgba(148, 163, 184, 0.3);
+        }
+        
+        /* ========== SEARCH & FILTERS ========== */
+        .search-filter-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .search-box {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+        }
+        
+        .search-box input {
+            padding-left: 45px;
+        }
+        
+        /* ========== CREDIT CONTROLS ========== */
+        .credit-controls {
+            background: #0f172a;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+        
+        .credit-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            align-items: end;
+        }
+        
+        /* ========== LOADING & MESSAGES ========== */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #94a3b8;
+        }
+        
+        .loading i {
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: #3b82f6;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .message-success { background: #10b98120; color: #10b981; border-left: 4px solid #10b981; }
+        .message-error { background: #ef444420; color: #ef4444; border-left: 4px solid #ef4444; }
+        .message-warning { background: #f59e0b20; color: #f59e0b; border-left: 4px solid #f59e0b; }
+        
+        /* ========== SEARCH RESULTS ========== */
+        #userSearchResults {
+            position: absolute;
+            width: 100%;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-top: none;
+            max-height: 200px;
+            overflow-y: auto;
+            display: none;
+            z-index: 1000;
+        }
+        
+        .search-result-item {
+            padding: 10px 15px;
+            cursor: pointer;
+            transition: background 0.2s;
+            border-bottom: 1px solid #334155;
+        }
+        
+        .search-result-item:hover {
+            background: #334155;
+        }
+        
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .container { padding: 15px; }
+            .admin-tabs { flex-direction: column; }
+            .tab-button { width: 100%; justify-content: center; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .search-box { min-width: 100%; }
+            .table-container { overflow-x: auto; }
+            table { min-width: 1000px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ========== HEADER ========== -->
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>IndexPro Admin</h1>
+                    <p>Complete Control Panel • Real-time Management</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="server-status">
+                    <span id="serverStatus" class="status-badge status-active">
+                        <i class="fas fa-circle"></i> <span id="serverStatusText">Server Online</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ========== TABS NAVIGATION ========== -->
+        <div class="admin-tabs">
+            <button class="tab-button active" onclick="showTab('dashboard')">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </button>
+            <button class="tab-button" onclick="showTab('users')">
+                <i class="fas fa-users"></i> Users
+            </button>
+            <button class="tab-button" onclick="showTab('credits')">
+                <i class="fas fa-coins"></i> Credits
+            </button>
+            <button class="tab-button" onclick="showTab('submissions')">
+                <i class="fas fa-paper-plane"></i> Submissions
+            </button>
+            <button class="tab-button" onclick="showTab('settings')">
+                <i class="fas fa-cog"></i> Settings
+            </button>
+            <button class="tab-button" onclick="showTab('reports')">
+                <i class="fas fa-chart-bar"></i> Reports
+            </button>
+        </div>
+        
+        <!-- ========== MESSAGES ========== -->
+        <div id="messageSuccess" class="message message-success" style="display: none;">
+            <i class="fas fa-check-circle"></i> <span id="messageText"></span>
+        </div>
+        <div id="messageError" class="message message-error" style="display: none;">
+            <i class="fas fa-exclamation-circle"></i> <span id="errorText"></span>
+        </div>
+        
+        <!-- ========== TAB CONTENT ========== -->
+        <div class="tab-content">
+            
+            <!-- ========== DASHBOARD TAB ========== -->
+            <div id="dashboard-tab" class="tab-pane active">
+                <h2><i class="fas fa-tachometer-alt"></i> System Dashboard</h2>
+                <p class="subtitle">Real-time overview of your indexing tool</p>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3><i class="fas fa-users"></i> Total Users</h3>
+                        <div class="stat-number" id="totalUsers">0</div>
+                        <div class="stat-trend trend-up">
+                            <i class="fas fa-arrow-up"></i> <span id="usersGrowth">0</span> today
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h3><i class="fas fa-coins"></i> Total Credits</h3>
+                        <div class="stat-number" id="totalCredits">0</div>
+                        <div class="stat-trend">
+                            <i class="fas fa-exchange-alt"></i> <span id="creditsChange">0</span> changed
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h3><i class="fas fa-paper-plane"></i> Today's Submissions</h3>
+                        <div class="stat-number" id="todaySubmissions">0</div>
+                        <div class="stat-trend trend-up">
+                            <i class="fas fa-chart-line"></i> <span id="submissionRate">0</span>/hr
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h3><i class="fas fa-database"></i> System Health</h3>
+                        <div class="stat-number" id="systemHealth">100%</div>
+                        <div class="stat-trend">
+                            <i class="fas fa-heart"></i> <span id="uptime">100%</span> uptime
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px; margin-top: 40px;">
+                    <div>
+                        <h3><i class="fas fa-chart-line"></i> Recent Activity</h3>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Time</th>
+                                        <th>User</th>
+                                        <th>Action</th>
+                                        <th>Details</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="activityTable">
+                                    <!-- Activity will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+                        <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 20px;">
+                            <button class="btn btn-primary" onclick="showTab('credits')">
+                                <i class="fas fa-plus-circle"></i> Add Credits
+                            </button>
+                            <button class="btn btn-secondary" onclick="resetAllLimits()">
+                                <i class="fas fa-redo"></i> Reset All Limits
+                            </button>
+                            <button class="btn btn-success" onclick="sendBroadcast()">
+                                <i class="fas fa-bullhorn"></i> Broadcast Message
+                            </button>
+                            <button class="btn" onclick="refreshAllData()" style="background: #475569;">
+                                <i class="fas fa-sync-alt"></i> Refresh Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ========== USERS TAB ========== -->
+            <div id="users-tab" class="tab-pane">
+                <h2><i class="fas fa-users"></i> User Management</h2>
+                <p class="subtitle">Manage all users, view emails, and control access</p>
+                
+                <div class="search-filter-bar">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchUsers" placeholder="Search users by IP or email..." 
+                               onkeyup="filterUsers()">
+                    </div>
+                    <select id="filterStatus" onchange="filterUsers()">
+                        <option value="">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="suspended">Suspended</option>
+                        <option value="banned">Banned</option>
+                    </select>
+                    <button class="btn btn-secondary" onclick="exportUsers()">
+                        <i class="fas fa-download"></i> Export CSV
+                    </button>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>IP Address</th>
+                                <th>Email</th>
+                                <th>Credits</th>
+                                <th>Daily Used</th>
+                                <th>Status</th>
+                                <th>Total Submissions</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!-- Users will be loaded here -->
+                            <tr id="loadingRow">
+                                <td colspan="7" style="text-align: center; padding: 30px;">
+                                    <div class="loading">
+                                        <i class="fas fa-spinner fa-spin"></i>
+                                        <p>Loading users...</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- ========== CREDITS TAB ========== -->
+            <div id="credits-tab" class="tab-pane">
+                <h2><i class="fas fa-coins"></i> Credit Management</h2>
+                <p class="subtitle">Add, remove, or modify credits for any user</p>
+                
+                <div class="credit-controls">
+                    <h3><i class="fas fa-user-edit"></i> Individual Credit Control</h3>
+                    <div class="credit-form">
+                        <div class="form-group">
+                            <label for="userSearch"><i class="fas fa-search"></i> Find User (IP or Email)</label>
+                            <div style="position: relative;">
+                                <input type="text" id="userSearch" placeholder="Type IP address or email..." 
+                                       oninput="searchUsers(this.value)"
+                                       style="padding-right: 40px;">
+                                <div id="userSearchResults">
+                                    <!-- Search results will appear here -->
+                                </div>
+                                <i class="fas fa-chevron-down" 
+                                   style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); color: #94a3b8;"></i>
+                            </div>
+                            <input type="hidden" id="selectedUserId">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="creditAction"><i class="fas fa-exchange-alt"></i> Action</label>
+                            <select id="creditAction">
+                                <option value="add">Add Credits</option>
+                                <option value="remove">Remove Credits</option>
+                                <option value="set">Set Exact Amount</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="creditAmount"><i class="fas fa-hashtag"></i> Amount</label>
+                            <input type="number" id="creditAmount" placeholder="Enter credit amount" min="1" value="100">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>&nbsp;</label>
+                            <button class="btn btn-primary" onclick="applyCreditAction()">
+                                <i class="fas fa-check"></i> Apply
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <h3><i class="fas fa-cogs"></i> Credit System Settings</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px;">
+                        <div style="background: #0f172a; padding: 20px; border-radius: 12px;">
+                            <h4><i class="fas fa-user-plus"></i> Default New User Credits</h4>
+                            <div style="display: flex; gap: 15px; margin-top: 15px;">
+                                <input type="number" id="defaultCredits" value="100" min="0" style="flex: 1;">
+                                <button class="btn btn-success" onclick="updateDefaultCredits()">Update</button>
+                            </div>
+                            <p style="margin-top: 10px; color: #94a3b8; font-size: 14px;">
+                                Every new user will start with these credits
+                            </p>
+                        </div>
+                        
+                        <div style="background: #0f172a; padding: 20px; border-radius: 12px;">
+                            <h4><i class="fas fa-link"></i> URL Credit Cost</h4>
+                            <div style="display: flex; gap: 15px; margin-top: 15px;">
+                                <input type="number" id="urlCreditCost" value="20" min="1" style="flex: 1;">
+                                <button class="btn btn-success" onclick="updateUrlCost()">Update</button>
+                            </div>
+                            <p style="margin-top: 10px; color: #94a3b8; font-size: 14px;">
+                                Credits deducted per URL submission
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ========== SUBMISSIONS TAB ========== -->
+            <div id="submissions-tab" class="tab-pane">
+                <h2><i class="fas fa-paper-plane"></i> Submissions Monitor</h2>
+                <p class="subtitle">Real-time tracking of all URL submissions</p>
+                <div class="loading" id="submissionsLoading">
+                    <i class="fas fa-sync-alt fa-spin"></i>
+                    <p>Loading submissions...</p>
+                </div>
+                <div id="submissionsContent" style="display: none;">
+                    <!-- Content will be loaded dynamically -->
+                </div>
+            </div>
+            
+            <!-- ========== SETTINGS TAB ========== -->
+            <div id="settings-tab" class="tab-pane">
+                <h2><i class="fas fa-cog"></i> System Settings</h2>
+                <p class="subtitle">Configure your indexing tool parameters</p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px;">
+                    <div style="background: #0f172a; padding: 25px; border-radius: 12px;">
+                        <h4><i class="fas fa-shield-alt"></i> Security Settings</h4>
+                        <div class="form-group">
+                            <label>Admin Password</label>
+                            <input type="password" id="adminPassword" placeholder="Enter new password">
+                        </div>
+                        <button class="btn btn-primary">Update Security</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ========== REPORTS TAB ========== -->
+            <div id="reports-tab" class="tab-pane">
+                <h2><i class="fas fa-chart-bar"></i> Reports & Analytics</h2>
+                <p class="subtitle">Detailed insights and performance metrics</p>
+                <div style="background: #0f172a; padding: 25px; border-radius: 12px; text-align: center;">
+                    <i class="fas fa-chart-line" style="font-size: 48px; color: #3b82f6; margin-bottom: 15px;"></i>
+                    <p style="color: #94a3b8;">Reports feature coming soon</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // ========== GLOBAL VARIABLES ==========
+        const API_BASE = 'http://localhost:3002/api';
+        let allUsersCache = [];
+        
+        // ========== TAB FUNCTIONS ==========
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-pane').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all buttons
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName + '-tab').classList.add('active');
+            
+            // Add active class to clicked button
+            event.currentTarget.classList.add('active');
+            
+            // Load tab data if needed
+            if (tabName === 'users') loadUsers();
+            if (tabName === 'dashboard') loadDashboard();
+        }
+        
+        // ========== MESSAGE FUNCTIONS ==========
+        function showMessage(text, type = 'success') {
+            if (type === 'success') {
+                document.getElementById('messageText').textContent = text;
+                document.getElementById('messageSuccess').style.display = 'block';
+                document.getElementById('messageError').style.display = 'none';
+                
+                setTimeout(() => {
+                    document.getElementById('messageSuccess').style.display = 'none';
+                }, 5000);
+            } else {
+                document.getElementById('errorText').textContent = text;
+                document.getElementById('messageError').style.display = 'block';
+                document.getElementById('messageSuccess').style.display = 'none';
+                
+                setTimeout(() => {
+                    document.getElementById('messageError').style.display = 'none';
+                }, 5000);
+            }
+        }
+        
+        // ========== DASHBOARD FUNCTIONS ==========
+        async function loadDashboard() {
+            try {
+                // Load server status
+                const healthRes = await fetch(`${API_BASE}/health`);
+                if (healthRes.ok) {
+                    document.getElementById('serverStatusText').textContent = 'Server Online';
+                    document.getElementById('serverStatus').className = 'status-badge status-active';
+                }
+                
+                // Load stats
+                const statsRes = await fetch(`${API_BASE}/admin/stats`);
+                if (statsRes.ok) {
+                    const stats = await statsRes.json();
+                    if (stats.success) {
+                        document.getElementById('totalUsers').textContent = stats.data.totalUsers || 0;
+                        document.getElementById('todaySubmissions').textContent = stats.data.todaySubmissions || 0;
+                    }
+                }
+            } catch (error) {
+                console.error('Dashboard error:', error);
+            }
+        }
+        
+        // ========== USER FUNCTIONS ==========
+        async function loadUsers() {
+            try {
+                // Show loading
+                const tableBody = document.getElementById('usersTableBody');
+                tableBody.innerHTML = `
+                    <tr id="loadingRow">
+                        <td colspan="7" style="text-align: center; padding: 30px;">
+                            <div class="loading">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <p>Loading users...</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                
+                // Fetch users
+                const response = await fetch(`${API_BASE}/admin/users`);
+                const result = await response.json();
+                
+                // Clear loading
+                tableBody.innerHTML = '';
+                
+                if (!result.success || !result.data || !result.data.users) {
+                    throw new Error(result.message || 'No users data');
+                }
+                
+                const users = result.data.users;
+                allUsersCache = users; // Cache for search
+                
+                if (users.length === 0) {
+                    tableBody.innerHTML = `
+                        <tr>
+                            <td colspan="7" style="text-align: center; padding: 30px; color: #94a3b8;">
+                                <i class="fas fa-users-slash"></i> No users found
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+                
+                // Add users to table with PROPER ALIGNMENT
+                users.forEach(user => {
+                    const row = document.createElement('tr');
+                    
+                    // Status badge
+                    let statusBadge = user.status || 'active';
+                    let statusClass = 'status-' + statusBadge;
+                    
+                    row.innerHTML = `
+                        <td style="font-family: monospace; font-weight: 500; color: #e2e8f0;">
+                            ${user.ip || 'N/A'}
+                        </td>
+                        <td style="color: #cbd5e1;">
+                            ${user.email || 'No email'}
+                        </td>
+                        <td style="text-align: center; font-weight: 600; color: #fbbf24;">
+                            ${user.credits || user.credits_balance || 0}
+                        </td>
+                        <td style="text-align: center;">
+                            <span style="color: ${(user.daily_used || 0) >= 5 ? '#ef4444' : '#10b981'}; font-weight: 500;">
+                                ${user.daily_used || user.dailyUsed || 0}/5
+                            </span>
+                        </td>
+                        <td>
+                            <span class="status-badge ${statusClass}">${statusBadge.charAt(0).toUpperCase() + statusBadge.slice(1)}</span>
+                        </td>
+                        <td style="text-align: center; font-weight: 500;">
+                            ${user.total_submissions || user.totalSubmissions || 0}
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn btn-success btn-sm" onclick="activateUser('${user.ip}')" 
+                                        ${user.status === 'active' ? 'disabled' : ''}>
+                                    <i class="fas fa-check"></i>
+                                </button>
+                                <button class="btn btn-warning btn-sm" onclick="suspendUser('${user.ip}')" 
+                                        ${user.status === 'suspended' ? 'disabled' : ''}>
+                                    <i class="fas fa-pause"></i>
+                                </button>
+                                <button class="btn btn-danger btn-sm" onclick="banUser('${user.ip}')" 
+                                        ${user.status === 'banned' ? 'disabled' : ''}>
+                                    <i class="fas fa-ban"></i>
+                                </button>
+                                <button class="btn btn-primary btn-sm" onclick="addCredits('${user.ip}', 50)">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </td>
+                    `;
+                    
+                    tableBody.appendChild(row);
+                });
+                
+                // Update dashboard stats
+                document.getElementById('totalUsers').textContent = users.length;
+                document.getElementById('todaySubmissions').textContent = users.reduce((sum, user) => sum + (user.daily_used || user.dailyUsed || 0), 0);
+                
+            } catch (error) {
+                console.error('Error loading users:', error);
+                document.getElementById('usersTableBody').innerHTML = `
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 30px; color: #ef4444;">
+                            <i class="fas fa-exclamation-circle"></i> Error loading users. Check console.
+                        </td>
+                    </tr>
+                `;
+                showMessage('Failed to load users', 'error');
+            }
+        }
+        
+        // ========== USER ACTIONS ==========
+        function suspendUser(ip) {
+            const reason = prompt('Enter suspension reason:', 'Violation of terms');
+            if (!reason) return;
+            
+            const days = prompt('Suspend for how many days? (0 for indefinite)', '7');
+            if (days === null) return;
+            
+            fetch(`${API_BASE}/admin/suspend`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ ip, reason, days: parseInt(days) || 0 })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showMessage(`User ${ip} suspended`, 'success');
+                    loadUsers();
+                } else {
+                    showMessage(`Error: ${data.message}`, 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showMessage('Failed to suspend user', 'error');
+            });
+        }
+        
+        function activateUser(ip) {
+            if (!confirm(`Activate user ${ip}?`)) return;
+            
+            fetch(`${API_BASE}/admin/activate`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ ip })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showMessage(`User ${ip} activated`, 'success');
+                    loadUsers();
+                } else {
+                    showMessage(`Error: ${data.message}`, 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showMessage('Failed to activate user', 'error');
+            });
+        }
+        
+        function banUser(ip) {
+            const reason = prompt('Enter ban reason:', 'Serious violation');
+            if (!reason) return;
+            
+            if (!confirm(`PERMANENTLY BAN USER ${ip}?\n\nReason: ${reason}`)) return;
+            
+            fetch(`${API_BASE}/admin/ban`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ ip, reason })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showMessage(`User ${ip} banned`, 'success');
+                    loadUsers();
+                } else {
+                    showMessage(`Error: ${data.message}`, 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showMessage('Failed to ban user', 'error');
+            });
+        }
+        
+        function addCredits(ip, amount = 50) {
+            const customAmount = prompt(`Add credits to ${ip}:`, amount);
+            if (!customAmount || isNaN(customAmount)) return;
+            
+            fetch(`${API_BASE}/admin/add-credits`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ ip, amount: parseInt(customAmount) })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showMessage(`Added ${customAmount} credits to ${ip}`, 'success');
+                    loadUsers();
+                } else {
+                    showMessage(`Error: ${data.message}`, 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showMessage('Failed to add credits', 'error');
+            });
+        }
+        
+        // ========== SEARCH FUNCTIONS ==========
+        async function searchUsers(searchTerm) {
+            const resultsDiv = document.getElementById('userSearchResults');
+            
+            if (searchTerm.length < 2) {
+                resultsDiv.style.display = 'none';
+                return;
+            }
+            
+            // If cache empty, load users
+            if (allUsersCache.length === 0) {
+                await loadUsers();
+            }
+            
+            const term = searchTerm.toLowerCase();
+            const filteredUsers = allUsersCache.filter(user => 
+                (user.ip && user.ip.toLowerCase().includes(term)) || 
+                (user.email && user.email.toLowerCase().includes(term))
+            );
+            
+            if (filteredUsers.length === 0) {
+                resultsDiv.innerHTML = '<div style="padding: 15px; color: #94a3b8;">No users found</div>';
+                resultsDiv.style.display = 'block';
+                return;
+            }
+            
+            let html = '';
+            filteredUsers.slice(0, 10).forEach(user => {
+                html += `
+                    <div class="search-result-item" 
+                         onclick="selectUser('${user.ip}', '${user.email || 'No email'}', ${user.credits || user.credits_balance || 0})">
+                        <div style="font-weight: 500;">${user.ip}</div>
+                        <div style="font-size: 12px; color: #94a3b8;">${user.email || 'No email'} • ${user.credits || user.credits_balance || 0} credits</div>
+                    </div>
+                `;
+            });
+            
+            resultsDiv.innerHTML = html;
+            resultsDiv.style.display = 'block';
+        }
+        
+        function selectUser(ip, email, credits) {
+            document.getElementById('userSearch').value = `${ip} (${email})`;
+            document.getElementById('selectedUserId').value = ip;
+            document.getElementById('userSearchResults').style.display = 'none';
+            showMessage(`Selected: ${ip} | ${email}`, 'success');
+        }
+        
+        // Close search results when clicking outside
+        document.addEventListener('click', function(event) {
+            const resultsDiv = document.getElementById('userSearchResults');
+            const searchInput = document.getElementById('userSearch');
+            
+            if (!searchInput.contains(event.target) && !resultsDiv.contains(event.target)) {
+                resultsDiv.style.display = 'none';
+            }
+        });
+        
+        // ========== UTILITY FUNCTIONS ==========
+        function refreshAllData() {
+            loadDashboard();
+            if (document.getElementById('users-tab').classList.contains('active')) {
+                loadUsers();
+            }
+            showMessage('Data refreshed', 'success');
+        }
+        
+        function resetAllLimits() {
+            if (!confirm('Reset daily limits for ALL users?')) return;
+            
+            fetch(`${API_BASE}/admin/reset-all-limits`, {
+                method: 'POST'
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showMessage('All limits reset', 'success');
+                    loadUsers();
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+        }
+        
+        function exportUsers() {
+            if (!confirm('Export all users to CSV?')) return;
+            showMessage('Export feature coming soon', 'info');
+        }
+        
+        // ========== INITIAL LOAD ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDashboard();
+            showMessage('Admin panel loaded', 'success');
+            
+            // Auto refresh every 60 seconds
+            setInterval(() => {
+                if (!document.hidden) {
+                    loadDashboard();
+                    if (document.getElementById('users-tab').classList.contains('active')) {
+                        loadUsers();
+                    }
+                }
+            }, 60000);
+        });
+    </script>
+</body>
+</html>
